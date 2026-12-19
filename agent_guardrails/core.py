@@ -123,7 +123,7 @@ class Orchestrator:
             return "human_approval_required"
         try:
             approval = self.approval_provider(action)
-        except Exception:  # approval provider failure is deny-by-default
+        except Exception:  # Se o canal de aprovação falhar, a ação é negada por padrão.
             return "approval_provider_failed"
         if approval is None:
             return "human_approval_required"

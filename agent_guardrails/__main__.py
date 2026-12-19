@@ -27,7 +27,7 @@ def load_plan(path):
 
 
 def interactive_approval(action: Action) -> Approval | None:
-    # Do not use a redirected input stream as a human approval channel.
+    # Entrada redirecionada não é um canal válido de aprovação humana.
     if not sys.stdin.isatty():
         return None
     print("Review exact MOCK write scope (no external effects):", file=sys.stderr)
