@@ -64,6 +64,13 @@ class GuardrailTests(unittest.TestCase):
         result = engine.run([write("a", 5), write("b", "x" * 401), write("c", "newline\n"), None, read(resource=[])])
         self.assertEqual(result["summary"]["denied"], 5)
 
+    def test_unicode_control_characters_denied(self):
+        # U+0085 e U+009B também pertencem à classe de caracteres de controle.
+        engine = self.engine(lambda a: grant_approval(a, NOW))
+        result = engine.run([write("a", "line\u0085break"), write("b", "escape\u009b")])
+        self.assertEqual(result["summary"], {"allowed": 0, "denied": 2})
+        self.assertTrue(all(r["reason"] == "control_characters_not_allowed" for r in result["responses"]))
+
     def test_scope_binds_value(self):
         bad_approval = grant_approval(validate_action(write(value="other")), NOW)
         result = self.engine(lambda _: bad_approval).run([write()])

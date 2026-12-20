@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 import hashlib
 import json
 import re
+import unicodedata
 from typing import Any, Callable
 
 _REQUEST_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}")
@@ -65,7 +66,8 @@ def validate_action(record: Any) -> Action:
     if tool == "write_mock":
         if not isinstance(value, str) or not 1 <= len(value) <= MAX_NOTE_CHARS:
             raise PolicyError("invalid_write_value")
-        if any(ord(c) < 32 or ord(c) == 127 for c in value):
+        # A categoria Unicode Cc cobre tanto os controles ASCII quanto C1.
+        if any(unicodedata.category(c) == "Cc" for c in value):
             raise PolicyError("control_characters_not_allowed")
     return Action(identifier, tool, resource, value)
 
