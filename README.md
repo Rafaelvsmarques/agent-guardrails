@@ -1,6 +1,10 @@
 # Agent Guardrails
 
-**Laboratório de controle de agentes | Offline policy-enforcement lab**
+[Plano de exemplo](examples/plan.json) · [Política](#policy--política) · [Auditoria](#audit--auditoria)
+
+### Quem autoriza uma escrita?
+
+Uma solicitação pode pedir uma alteração, mas só uma aprovação independente libera a escrita simulada. Execute o mesmo plano com e sem `--interactive` e compare as decisões no registro de auditoria.
 
 Protótipo que demonstra uma fronteira explícita entre uma solicitação não confiável e a execução de ferramentas. As únicas ferramentas disponíveis são simulações locais de leitura e escrita. As escritas exigem aprovação explícita via canal separado, com escopo vinculado à solicitação, e toda decisão gera evento de auditoria.
 
