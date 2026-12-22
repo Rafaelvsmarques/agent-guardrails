@@ -4,7 +4,7 @@
 A fictional support agent can view a synthetic service status and incident note; updating the note must be approved by a human operator. This illustrates authorization in tool orchestration, not a real enterprise agent or a production security boundary.
 
 ## ADR-001: explicit structured input, no LLM
-A list of JSON actions is untrusted input. Parse with duplicate-key rejection and cap file size and action count. Reject unknown fields and invalid types. This baseline makes control behavior testable and repeatable without an LLM, credentials or network calls.
+A list of JSON actions is untrusted input. Reject duplicate keys and non-JSON numeric constants during parsing; cap file size and action count. Reject unknown fields and invalid types. This baseline makes control behavior testable and repeatable without an LLM, credentials or network calls.
 
 ## ADR-002: deny by default at tool boundary
 The orchestrator checks action shape, explicit tool/resource allowlists, and an approval gate for write operations. Only fixed mock resources are exposed. Text stored in a note or returned from a read is not executed or recursively parsed. The mock executor only updates process-local state.

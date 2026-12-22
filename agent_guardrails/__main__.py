@@ -18,12 +18,19 @@ def unique_fields(pairs):
     return data
 
 
+def reject_non_json_constant(_value):
+    # PT-BR: O parser aceita extensões numéricas que não pertencem ao JSON.
+    # EN: Reject non-standard numeric constants at the parsing boundary.
+    raise PolicyError("invalid_json_constant")
+
+
 def load_plan(path):
     with Path(path).open("rb") as f:
         raw = f.read(256 * 1024 + 1)
     if len(raw) > 256 * 1024:
         raise PolicyError("plan_too_large")
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields,
+                      parse_constant=reject_non_json_constant)
 
 
 def interactive_approval(action: Action) -> Approval | None:

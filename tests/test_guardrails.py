@@ -146,5 +146,19 @@ class GuardrailTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
 
 
+    def test_cli_reject_non_json_constants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = Path(tmp) / "plan.json"
+            for value in ("NaN", "Infinity", "-Infinity"):
+                with self.subTest(value=value):
+                    plan.write_text('[{"request_id":"bad","tool":"write_mock",'
+                                    '"resource":"incident-note","value":' + value + '}]')
+                    result = subprocess.run([sys.executable, "-m", "agent_guardrails", str(plan)],
+                                            capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("invalid_json_constant", result.stderr)
+                    self.assertEqual(result.stdout, "")
+
+
 if __name__ == "__main__":
     unittest.main()
