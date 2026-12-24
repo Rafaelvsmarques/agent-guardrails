@@ -1,6 +1,6 @@
 # Agent Guardrails
 
-[Plano de exemplo](examples/plan.json) · [Política](#policy--política) · [Auditoria](#audit--auditoria)
+[Executar](#run--executar) · [Plano de exemplo](examples/plan.json) · [Política](#policy--política) · [Auditoria](#audit--auditoria) · [Avaliação](#academic-policy-evaluation--avaliação-acadêmica)
 
 ### Quem autoriza uma escrita?
 
@@ -76,4 +76,4 @@ Run `python -m agent_guardrails.evaluation` for a reproducible JSON report of ei
 - [Interview guide](INTERVIEW_GUIDE.md)
 - [Local test evidence](docs/TEST_RESULTS.md)
 
-Hosted CI configuration is included but remote workflow results are not claimed. MIT licensed.
+**Verification / Verificação:** 26 automated tests passed locally in the validated revision; the [GitHub Actions test run](https://github.com/Rafaelvsmarques/agent-guardrails/actions/runs/51615559936) also completed successfully. Results are scoped to that revision and mock policy boundary; they do not certify real agent security. MIT licensed.
