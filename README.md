@@ -64,6 +64,10 @@ This is deterministic structural enforcement, **not** an LLM prompt-injection de
 
 Events contain sequence, validated request ID, tool/resource, scope digest, UTC timestamp, outcome and reason. The note body is excluded from audit events; read responses may contain note data. Use fictional data only. Logs are currently in-memory; no signing, tamper-resistant storage or cross-session replay prevention.
 
+## Academic policy evaluation / Avaliação acadêmica
+
+Run `python -m agent_guardrails.evaluation` for a reproducible JSON report of eight synthetic scenarios with expected decisions, false allows/denials and audit checks. This evaluates the mock policy boundary, not an LLM or production security. See [evaluation methodology and local evidence](docs/POLICY_EVALUATION.md).
+
 ## Documentation
 
 - [Architecture and roadmap](docs/ARCHITECTURE.md)
